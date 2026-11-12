@@ -1,0 +1,10 @@
+<strings>
+    <string id="AppName">Zonnewijzer</string>
+    <string id="AccentTitle">Accent color</string>
+    <string id="ColorOrange">Orange</string>
+    <string id="ColorBlue">Blue</string>
+    <string id="ColorGreen">Green</string>
+    <string id="ColorRed">Red</string>
+    <string id="ColorPurple">Purple</string>
+    <string id="ColorYellow">Yellow</string>
+</strings>
