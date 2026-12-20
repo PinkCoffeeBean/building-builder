@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dagelijkse zon</title>
+<meta name="claude:search" content="Een dagelijks ritueel van vijf minuten: elke dag één verrassend inzicht uit wetenschap, taal of geschiedenis, een quizvraag erover, een kleine geluksopdracht en drie goede dingen om op te schrijven. Een zon krijgt een straal voor elke dag dat je het doet, zoals een streak in een leer-app. Zonnig geel ontwerp met een dagkaart en een logboek van eerdere dagen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#0f1838);--ink:light-dark(#17140c,#f6f1e0);--card:light-dark(#fff,#18244f);--soft:light-dark(#fff3c4,#16214a);--acc:light-dark(#1d3fbb,#ffd23f);--accInk:light-dark(#fff,#17140c);--mute:light-dark(#5b5238,#b9bfd8);--line:light-dark(#17140c22,#ffffff22);--ok:light-dark(#1d7a3a,#7fe0a0);--bad:light-dark(#b3261e,#ff9a8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
+h3{font-size:clamp(26px,3vw,36px);margin:6px 0 12px}
+p{margin:0 0 12px;max-width:65ch}
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;margin-bottom:clamp(16px,3vw,32px)}
+.date{font-size:17px;color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.sunbox{text-align:center}
+#sun{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
+.streak{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(28px,3.5vw,40px);margin-top:4px}
+.streak small{display:block;font:15px Inter,sans-serif;color:var(--mute);margin-top:4px}
+.card{background:var(--card);border-radius:22px;padding:clamp(20px,3vw,36px);box-shadow:0 14px 0 -6px #0000001f}
+.cat{font-weight:700;color:var(--acc);font-size:15px}
+.tip{background:var(--soft);border-radius:14px;padding:12px 16px;margin-top:16px}
+.tip b{display:block;font-size:14px}
+button{font:600 16px Inter,sans-serif;min-height:44px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);padding:8px 16px;cursor:pointer}
+button.main{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+.opts button:disabled{opacity:1}.opts button:disabled:not(.right):not(.wrong){opacity:.6}
+#more{margin-top:14px}
+#moreText{margin-top:12px;white-space:pre-wrap}
+.low{background:var(--card)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.q{font-size:19px;font-weight:600;margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;border-color:var(--line);background:var(--soft)}
+.opts button.right{border-color:var(--ok);color:var(--ok);background:transparent}
+.opts button.wrong{border-color:var(--bad);color:var(--bad);background:transparent}
+#why{margin-top:14px}
+.goods{display:grid;gap:10px}
+.goods label{font-size:14px;color:var(--mute)}
+textarea{width:100%;font:16px/1.45 Inter,sans-serif;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--soft);color:var(--ink);resize:vertical;min-height:52px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.note{color:var(--mute);font-size:14px}
+.smile{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(22px,2.6vw,30px);line-height:1.2;margin:6px 0 14px}
+.log{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.log article{background:var(--soft);border-radius:16px;padding:16px 18px}
+.log .d{font-size:14px;color:var(--mute)}
+.log h4{font:600 17px Inter,sans-serif;margin:2px 0 6px}
+.log ul{margin:0;padding-left:18px}
+.empty{color:var(--mute)}
+.ray{transition:fill .4s}
+@media(prefers-reduced-motion:reduce){.ray{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap">
+  <div class="top"><h1>Dagelijkse zon</h1><span class="date" id="date"></span></div>
+  <div class="hero">
+    <div class="sunbox">
+      <svg id="sun" viewBox="0 0 400 400" role="img" aria-label="Zon met een straal per gedane dag van de laatste twee weken"></svg>
+      <div class="streak" id="streak">0 dagen op rij<small>Elke straal is een dag van de afgelopen twee weken.</small></div>
+    </div>
+    <article class="card">
+      <div class="cat" id="cat"></div>
+      <h3 id="title"></h3>
+      <div id="body"></div>
+      <div class="tip"><b>Probeer vandaag</b><span id="try"></span></div>
+      <button id="more" hidden>Vertel me meer</button>
+      <div id="moreText" aria-live="polite"></div>
+    </article>
+  </div>
+</div>
+</section>
+
+<section class="band low">
+<div class="wrap grid2">
+  <div>
+    <h2>Vraag van de dag</h2>
+    <div class="q" id="q"></div>
+    <div class="opts" id="opts"></div>
+    <p id="why" aria-live="polite"></p>
+  </div>
+  <div>
+    <h2>Klein geluk</h2>
+    <div class="smile" id="smile"></div>
+    <p class="note">Een opdracht van twee minuten. Kleine handelingen maken vaak een groter verschil in je stemming dan je verwacht.</p>
+  </div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap grid2">
+  <div>
+    <h2>Drie goede dingen</h2>
+    <p>Schrijf drie dingen op die vandaag goed gingen, en waarom. Klein mag: koffie die precies goed was telt. Wie dit een week elke avond doet, voelt zich volgens onderzoek van Seligman (2005) maandenlang iets gelukkiger.</p>
+  </div>
+  <form id="gform" class="goods">
+    <label for="g1">Eén</label><textarea id="g1" rows="2"></textarea>
+    <label for="g2">Twee</label><textarea id="g2" rows="2"></textarea>
+    <label for="g3">Drie</label><textarea id="g3" rows="2"></textarea>
+    <div class="row"><button class="main" id="save" type="submit">Bewaar mijn dag</button><span class="note" id="saved" aria-live="polite"></span></div>
+  </form>
+</div>
+</section>
+
+<section class="band low">
+<div class="wrap">
+  <h2>Je logboek</h2>
+  <p class="note" id="where">Je dagen worden in deze browser bewaard.</p>
+  <div class="log" id="log"><p class="empty">Nog leeg. Je eerste dag verschijnt hier zodra je hem bewaart.</p></div>
+</div>
+</section>
+
+<script>
+{
+const CARDS=[
+{c:"Psychologie",t:"Het Zeigarnik-effect",b:"Onafgemaakte taken blijven beter in je hoofd hangen dan afgeronde. De Russische psycholoog Bluma Zeigarnik zag het in 1927 bij obers die open bestellingen feilloos onthielden en ze vergaten zodra er betaald was.",y:"Begin twee minuten aan iets wat je uitstelt. Je hoofd wil het daarna zelf afmaken.",q:"Wat onthouden mensen volgens Zeigarnik beter?",o:["Afgeronde taken","Onderbroken taken","Taken met een beloning","Taken van anderen"],a:1,w:"Een onderbroken taak houdt een soort mentale spanning vast, waardoor je hem blijft herinneren."},
+{c:"Natuur",t:"Drie harten, blauw bloed",b:"Een octopus heeft drie harten: twee pompen bloed langs de kieuwen, één door de rest van het lijf. Zijn bloed is blauw, omdat zuurstof er niet aan ijzer maar aan koper wordt gebonden, in het eiwit hemocyanine.",y:"Vertel iemand vandaag dit feit en kijk naar zijn of haar gezicht.",q:"Waardoor is het bloed van een octopus blauw?",o:["IJzer","Koper","Zout","Chlorofyl"],a:1,w:"Hemocyanine bevat koper; met zuurstof eraan kleurt het blauw. Ons hemoglobine bevat ijzer en kleurt rood."},
+{c:"Ruimte",t:"Je ziet de zon van acht minuten geleden",b:"Licht doet ongeveer 8 minuten en 20 seconden over de 150 miljoen kilometer van de zon naar de aarde. Als de zon nu zou verdwijnen, merk je het pas over acht minuten.",y:"Kijk vandaag even naar buiten en bedenk hoe oud het licht is dat je ziet.",q:"Hoe lang doet zonlicht ongeveer over de reis naar de aarde?",o:["8 seconden","8 minuten","8 uur","8 dagen"],a:1,w:"Ongeveer 8 minuten en 20 seconden: 150 miljoen km gedeeld door 300.000 km per seconde."},
+{c:"Wiskunde",t:"De verjaardagsparadox",b:"In een groep van maar 23 mensen is de kans al groter dan 50% dat twee van hen op dezelfde dag jarig zijn. Het voelt fout, maar het gaat niet om jóuw verjaardag: het gaat om alle 253 mogelijke paren.",y:"Tel hoeveel mensen er op je werk of in je klas zitten en zoek een dubbele verjaardag.",q:"Vanaf hoeveel mensen is de kans op een gedeelde verjaardag groter dan 50%?",o:["23","57","183","366"],a:0,w:"Bij 23 mensen zijn er 253 paren; samen geven ze ruim 50% kans. Bij 57 mensen is het al 99%."},
+{c:"Geschiedenis",t:"Oxford is ouder dan de Azteken",b:"In Oxford werd al rond 1096 lesgegeven. De Azteken stichtten hun hoofdstad Tenochtitlan pas rond 1325. Tijdlijnen die we los leren, lopen vaak verrassend door elkaar.",y:"Zoek één ding op dat in je geboortejaar gebeurde aan de andere kant van de wereld.",q:"Wat is ouder?",o:["Tenochtitlan","Onderwijs in Oxford","Ze zijn even oud","Geen van beide bestond"],a:1,w:"Oxford rond 1096, Tenochtitlan rond 1325: ruim twee eeuwen verschil."},
+{c:"Dieren",t:"De kwispeldans van bijen",b:"Een honingbij die voedsel heeft gevonden, danst in de kast een achtje. De hoek van de dans ten opzichte van de zwaartekracht geeft de richting ten opzichte van de zon, de duur van het kwispelen de afstand. Karl von Frisch kreeg er in 1973 de Nobelprijs voor.",y:"Kijk vandaag eens naar een bloem of struik en tel de bezoekers.",q:"Wat geeft de hoek van de bijendans aan?",o:["De afstand","De richting ten opzichte van de zon","De soort bloem","Hoeveel honing er is"],a:1,w:"De hoek wijst de richting aan ten opzichte van de zon; hoe lang de bij kwispelt, zegt iets over de afstand."},
+{c:"Psychologie",t:"Hedonische adaptatie",b:"Mensen wennen snel aan verbeteringen: een nieuwe telefoon, een hoger salaris, een groter huis. Na een tijdje voelt het gewoon. Afwisseling en bewust stilstaan bij wat goed is, remmen dat wennen af.",y:"Kies iets wat je elke dag gebruikt en sta er tien seconden bewust bij stil alsof het nieuw is.",q:"Wat helpt volgens onderzoek tegen het wennen aan goede dingen?",o:["Meer kopen","Afwisseling en bewuste aandacht","Minder slapen","Vergelijken met anderen"],a:1,w:"Variatie en aandacht (zoals dankbaarheid) maken dat een goed ding goed blijft voelen."},
+{c:"Natuurkunde",t:"Oude ramen stromen niet",b:"Oude kerkramen zijn onderaan vaak dikker. Dat komt niet doordat glas langzaam uitzakt, maar door hoe ze gemaakt werden: ongelijk dikke ruiten werden meestal met de zware kant naar beneden gezet. Bij kamertemperatuur zou glas miljarden jaren nodig hebben om merkbaar te stromen.",y:"Kies één ‘weetje’ dat je altijd geloofd hebt en check of het klopt.",q:"Waarom zijn oude ramen onderaan vaak dikker?",o:["Glas stroomt langzaam omlaag","Ze zijn zo geplaatst","Door regen","Door de zon"],a:1,w:"Ambachtelijk glas was ongelijk dik en werd meestal met de dikke kant onder geplaatst."},
+{c:"Taal",t:"Nederlands in het Engels",b:"Engels leende veel van het Nederlands, vooral via handel en scheepvaart: boss (baas), cookie (koekje), yacht (jacht), skipper (schipper) en landscape (landschap). Ketchup komt juist uit Zuidoost-Azië.",y:"Bedenk zelf nog één Engels woord met Nederlandse wortels. Tip: denk aan de zee.",q:"Welk woord komt níet uit het Nederlands?",o:["Cookie","Boss","Yacht","Ketchup"],a:3,w:"Ketchup komt waarschijnlijk van een Chinees-Maleis woord voor vissaus."},
+{c:"Kunst",t:"Het meisje dat niemand is",b:"Vermeers ‘Meisje met de parel’ is geen portret van een bestaand persoon, maar een tronie: een studie van een gezicht, uitdrukking of type, vaak met exotische kleding. Wie zij was, weten we niet, en dat hoorde ook niet.",y:"Bekijk één schilderij een volle minuut. Je ziet na dertig seconden andere dingen.",q:"Wat is een tronie?",o:["Een zelfportret","Een studie van een gezicht of type","Een stilleven","Een landschap"],a:1,w:"Een tronie toont een type of uitdrukking, geen herkenbaar portret van een opdrachtgever."},
+{c:"Leren",t:"De vergeetcurve",b:"Hermann Ebbinghaus leerde zichzelf in de jaren 1880 rijen nonsenslettergrepen en mat hoe snel hij ze vergat: het meeste verdwijnt in de eerste dag. Herhaling met steeds grotere tussenpozen buigt die curve om. Dat heet gespreid herhalen.",y:"Noem morgenochtend uit je hoofd het inzicht van vandaag. Dat ene moment telt.",q:"Wat werkt het best om iets te onthouden?",o:["Eén keer heel lang leren","Herhalen met tussenpozen","Hardop lezen","Onderstrepen"],a:1,w:"Gespreid herhalen (spacing) is een van de best onderbouwde leerstrategieën."},
+{c:"Ruimte",t:"Een dag langer dan een jaar",b:"Venus draait zo langzaam om haar as dat één rotatie ongeveer 243 aardse dagen duurt. Een rondje om de zon kost maar zo'n 225 dagen. En ze draait ook nog de andere kant op dan de meeste planeten.",y:"Zoek vanavond of morgenochtend Venus: de felste ‘ster’ vlak na zonsondergang of voor zonsopgang.",q:"Hoe lang duurt één rotatie van Venus ongeveer?",o:["24 uur","10 dagen","243 dagen","4 jaar"],a:2,w:"Ongeveer 243 aardse dagen, langer dan haar jaar van zo'n 225 dagen."},
+{c:"Wiskunde",t:"0,999… is precies 1",b:"Een nul komma met oneindig veel negens is geen getal ‘net onder’ de 1: het ís 1. Neem 1/3 = 0,333…, tel drie keer op: 3/3 = 0,999… = 1. Er past geen getal tussen, dus ze zijn gelijk.",y:"Leg het aan iemand uit. Uitleggen is de snelste manier om iets echt te snappen.",q:"Wat is 0,999… (oneindig veel negens)?",o:["Iets kleiner dan 1","Precies 1","Niet gedefinieerd","Oneindig"],a:1,w:"Tussen twee verschillende getallen past altijd een derde getal. Tussen 0,999… en 1 niet, dus ze zijn gelijk."},
+{c:"Geluk",t:"Geven maakt blijer dan krijgen",b:"In een experiment van Dunn, Aknin en Norton (2008) kregen mensen 5 of 20 dollar. Wie het aan een ander uitgaf, was aan het eind van de dag blijer dan wie het aan zichzelf besteedde. Het bedrag maakte weinig uit.",y:"Trakteer iemand vandaag op iets kleins: een koffie, een compliment, je aandacht.",q:"Wat maakte deelnemers het blijst?",o:["20 dollar voor zichzelf","Geld uitgeven aan een ander","Geld sparen","Het hoogste bedrag"],a:1,w:"Uitgeven aan een ander gaf meer geluk, ongeacht of het om 5 of 20 dollar ging."},
+{c:"Aarde",t:"Een land onder de zeespiegel",b:"Ongeveer een kwart van Nederland ligt onder zeeniveau. Het laagste punt, bij Nieuwerkerk aan den IJssel, ligt bijna 7 meter onder NAP. Zonder dijken, gemalen en duinen zou zowat de helft van het land regelmatig onderlopen.",y:"Kijk waar jij woont op een hoogtekaart en zoek je eigen NAP-hoogte op.",q:"Welk deel van Nederland ligt ongeveer onder zeeniveau?",o:["Een tiende","Een kwart","De helft","Drie kwart"],a:1,w:"Ongeveer 26%. Nog eens een groot deel zou zonder bescherming bij hoogwater overstromen."},
+{c:"Geschiedenis",t:"De tulpenmanie viel mee",b:"In 1637 stortte de handel in tulpenbollen in. Het verhaal van massaal geruïneerde Hollanders komt vooral uit latere moralistische pamfletten. Historica Anne Goldgar vond in archieven nauwelijks faillissementen door de tulpen.",y:"Als je vandaag een spectaculair verhaal hoort, vraag je af: wie vertelde het eerst, en waarom?",q:"Wat liet historisch onderzoek naar de tulpenmanie zien?",o:["Halve land ging failliet","De schade was veel kleiner dan de mythe","Er bestond geen tulpenhandel","Hij duurde dertig jaar"],a:1,w:"Archiefonderzoek vond weinig bewijs voor een brede economische ramp."},
+{c:"Natuur",t:"Een banaan is een bes",b:"Botanisch is een bes een vrucht die uit één vruchtbeginsel groeit, met de zaden in het vruchtvlees. Banaan, tomaat en aubergine zijn dus bessen. De aardbei niet: haar ‘zaadjes’ aan de buitenkant zijn de eigenlijke vruchtjes.",y:"Eet vandaag een stuk fruit met aandacht: geur, kleur, textuur.",q:"Welke is botanisch géén bes?",o:["Banaan","Tomaat","Aardbei","Aubergine"],a:2,w:"De aardbei is een schijnvrucht; de pitjes op de buitenkant zijn de echte vruchtjes."},
+{c:"Lichaam",t:"Lachen is vooral sociaal",b:"Psycholoog Robert Provine ontdekte dat mensen zo'n dertig keer vaker lachen met anderen erbij dan alleen. En het meeste lachen volgt niet op grappen, maar op gewone zinnen in een gesprek.",y:"Bel of zie vandaag iemand met wie je makkelijk lacht.",q:"Wanneer lachen mensen het meest?",o:["Alleen, om een filmpje","Samen met anderen","Als ze moe zijn","Om goede grappen"],a:1,w:"Lachen is vooral een sociaal signaal; met anderen erbij lachen we veel vaker."},
+{c:"Taal",t:"Serendipiteit",b:"Het woord ‘serendipiteit’ (een gelukkige vondst die je niet zocht) werd in 1754 bedacht door de Engelse schrijver Horace Walpole. Hij baseerde het op het sprookje ‘De drie prinsen van Serendip’, de oude Perzische naam voor Sri Lanka.",y:"Neem vandaag eens een andere route en kijk wat je onderweg vindt.",q:"Waar verwijst ‘Serendip’ naar?",o:["India","Sri Lanka","Perzië","Venetië"],a:1,w:"Serendip is een oude naam voor Sri Lanka."},
+{c:"Wetenschap",t:"De rommelige ontdekking",b:"In 1928 kwam Alexander Fleming terug van vakantie en zag dat op een vergeten petrischaal een schimmel de bacteriën eromheen had gedood. Uit die schimmel, Penicillium, kwam penicilline, het eerste echte antibioticum.",y:"Kijk vandaag naar iets wat ‘mislukt’ is. Zit er iets bruikbaars in?",q:"Hoe ontdekte Fleming penicilline?",o:["Gericht zoeken","Een vergeten, beschimmelde petrischaal","In een droom","Via een plantenboek"],a:1,w:"Een besmette petrischaal liet zien dat de schimmel bacteriën doodde."},
+{c:"Filosofie",t:"Wat jij kunt beïnvloeden",b:"De Stoïcijnse filosoof Epictetus, zelf geboren als slaaf, begint zijn Handboekje met: sommige dingen liggen in onze macht, andere niet. Je oordelen en handelen wel; het weer, andermans mening en het verleden niet. Rust begint bij dat onderscheid.",y:"Schrijf één zorg op en verdeel hem in ‘kan ik iets aan doen’ en ‘niet’.",q:"Wat ligt volgens Epictetus in onze macht?",o:["Andermans mening","Ons eigen oordeel en handelen","Het weer","Het verleden"],a:1,w:"Volgens de Stoïcijnen zijn alleen onze eigen oordelen, wensen en daden echt van ons."},
+{c:"Brein",t:"Oorwurmen",b:"Bijna negen op de tien mensen hebben minstens eens per week een liedje in hun hoofd dat niet weg wil. Het is vaak een stukje refrein, het deel dat zich steeds herhaalt. Kauwgom kauwen helpt volgens onderzoek een beetje: het zet je ‘innerlijke stem’ bezig.",y:"Welk liedje zit er vandaag in je hoofd? Luister het één keer helemaal af; dat helpt soms ook.",q:"Wat helpt volgens onderzoek tegen een oorwurm?",o:["Kauwgom kauwen","Fluiten","Koud water drinken","Nog harder meezingen"],a:0,w:"Kauwen houdt de spieren bezig die je ook bij in jezelf zingen gebruikt."},
+{c:"Aarde",t:"Meer bomen dan sterren",b:"Een studie uit 2015 schatte het aantal bomen op aarde op zo'n drie biljoen (3.000.000.000.000). De Melkweg telt naar schatting 100 tot 400 miljard sterren. Er staan dus veel meer bomen op aarde dan er sterren in ons sterrenstelsel zijn.",y:"Raak vandaag een boom aan. Echt. Het voelt beter dan je denkt.",q:"Hoeveel bomen staan er ongeveer op aarde?",o:["3 miljoen","3 miljard","3 biljoen","300 biljoen"],a:2,w:"Ongeveer 3 biljoen, ongeveer 400 per mens."},
+{c:"Dieren",t:"Kraaien onthouden je gezicht",b:"Onderzoekers in Seattle vingen kraaien terwijl ze een bepaald masker droegen. Jaren later werden mensen met dat masker nog steeds uitgescholden door kraaien, ook door jonge vogels die de vangst nooit hadden meegemaakt. Ze leren het van elkaar.",y:"Groet vandaag een vogel. Wie weet onthoudt hij je.",q:"Wat bleek uit het kraaienonderzoek?",o:["Kraaien zien slecht","Ze herkennen gezichten en geven dat door","Ze vergeten na een dag","Ze zijn alleen op voer gericht"],a:1,w:"Kraaien herkenden het ‘gevaarlijke’ masker jaren later, en jongen leerden het van ouderen."},
+{c:"Wiskunde",t:"Papier vouwen naar de maan",b:"Een vel papier is ongeveer 0,1 mm dik. Bij elke vouw verdubbelt de dikte. Na 42 vouwen zou het pakje zo'n 440.000 km dik zijn: verder dan de maan, die op ongeveer 384.000 km staat. Dat is de kracht van verdubbelen.",y:"Kijk naar één kleine gewoonte: wat levert die op als je hem een jaar volhoudt?",q:"Na hoeveel keer vouwen reik je (in theorie) tot de maan?",o:["Ongeveer 12","Ongeveer 42","Ongeveer 420","Ongeveer 4200"],a:1,w:"0,1 mm × 2⁴² ≈ 440.000 km. Groei door verdubbelen gaat sneller dan we aanvoelen."},
+{c:"Geluk",t:"Drie goede dingen",b:"In 2005 vroeg Martin Seligman mensen een week lang elke avond drie dingen op te schrijven die goed gingen, en waarom. Ze voelden zich tot zes maanden later gelukkiger en minder somber, vooral wie ermee doorging. Precies wat jij hieronder doet.",y:"Schrijf vandaag bij elk goed ding ook op wáárom het goed ging.",q:"Wat hoort bij de oefening ‘drie goede dingen’?",o:["Drie doelen voor morgen","Drie goede dingen en waarom ze gebeurden","Drie dingen om te verbeteren","Drie mensen om te bellen"],a:1,w:"Het ‘waarom’ is belangrijk: het laat je zien welke rol jij en anderen spelen in goede momenten."},
+{c:"Natuur",t:"Zonnebloemen volgen de zon, maar niet lang",b:"Jonge zonnebloemen draaien overdag met de zon mee van oost naar west en ’s nachts terug. Als ze volwassen zijn, stoppen ze en blijven ze naar het oosten kijken. Dat loont: een bloem die ’s ochtends opwarmt, krijgt meer bezoek van bijen.",y:"Ga vandaag vijf minuten in het daglicht staan, liefst ’s ochtends.",q:"Welke kant kijkt een volwassen zonnebloem op?",o:["Noord","Oost","Zuid","West"],a:1,w:"Naar het oosten: ’s ochtends warmen ze sneller op en trekken ze meer bestuivers."},
+{c:"Lichaam",t:"Een nieuw skelet",b:"Bot is levend weefsel dat steeds wordt afgebroken en opnieuw opgebouwd. Bij volwassenen wordt elk jaar ongeveer 10% van het skelet vernieuwd. Belasting, zoals wandelen en traplopen, is het signaal om sterk bot te bouwen.",y:"Neem vandaag de trap, of maak een korte wandeling.",q:"Hoeveel van je skelet wordt per jaar ongeveer vernieuwd?",o:["1%","10%","50%","Niets"],a:1,w:"Rond de 10% per jaar; je skelet is dus in ongeveer tien jaar grotendeels nieuw."},
+{c:"Taal",t:"Sprezzatura",b:"Het Italiaanse woord sprezzatura komt uit ‘Il Cortegiano’ (1528) van Baldassare Castiglione: de kunst om iets moeilijks zo te doen dat het moeiteloos lijkt. Achter elk ‘gewoon even’ zit meestal veel oefening.",y:"Zeg tegen iemand die iets makkelijk laat lijken dat je ziet hoeveel werk erin zit.",q:"Wat betekent sprezzatura?",o:["Haast","Moeiteloze gratie die de moeite verbergt","Luidruchtig zijn","Spaarzaamheid"],a:1,w:"Het is ingestudeerde nonchalance: de moeite onzichtbaar maken."},
+{c:"Dieren",t:"Otters houden elkaar vast",b:"Zeeotters slapen drijvend op hun rug. Om niet weg te drijven wikkelen ze zich in kelp, en in groepen houden ze soms elkaars poten vast. Zo'n drijvende groep heet een ‘raft’, een vlot.",y:"Stuur iemand een berichtje gewoon om te zeggen dat je aan hem of haar denkt.",q:"Hoe voorkomen zeeotters dat ze wegdrijven tijdens het slapen?",o:["Ze slapen op het strand","Ze wikkelen zich in kelp of houden elkaar vast","Ze slapen niet","Ze graven zich in"],a:1,w:"Kelp als anker, en soms elkaars poten: een drijvend vlot van otters."}
+];
+const SMILES=["Stuur iemand een bericht met iets wat je aan hem of haar waardeert.","Zet een liedje op dat je blij maakt en luister het helemaal.","Ga vijf minuten naar buiten zonder telefoon.","Bedank iemand die je meestal niet bedankt.","Ruim één klein hoekje op. Alleen dat hoekje.","Maak een foto van iets moois dat je normaal voorbijloopt.","Drink een glas water en rek je even goed uit.","Geef een oprecht compliment aan een onbekende.","Schrijf op waar je over een jaar blij om wilt zijn.","Bel iemand in plaats van te appen.","Lach om iets. Zoek desnoods een oud grappig filmpje op.","Laat iemand voorgaan, in de rij of in het verkeer.","Kijk tien tellen naar de lucht. Wat zie je?","Doe iets wat je als kind leuk vond, al is het maar even.","Maak je bed op en voel het verschil vanavond."];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const keyOf=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const dayNo=d=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+const fromKey=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
+const now=new Date(),TODAY=keyOf(now),N=dayNo(now);
+const card=CARDS[((N%CARDS.length)+CARDS.length)%CARDS.length];
+const smile=SMILES[((N*7)%SMILES.length+SMILES.length)%SMILES.length];
+const LS="dagelijkse-zon-v1";
+let days={};try{days=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){days={}}
+let db=null,uid=null;
+
+$("date").textContent=now.toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long"});
+$("cat").textContent=card.c;$("title").textContent=card.t;
+$("body").innerHTML="<p>"+esc(card.b)+"</p>";
+$("try").textContent=card.y;
+$("q").textContent=card.q;
+$("smile").textContent=smile;
+
+const today=()=>days[TODAY]||(days[TODAY]={k:TODAY,t:card.t});
+const isDone=d=>d&&d.ans!=null&&(d.good||[]).some(Boolean);
+
+function persist(){
+  try{localStorage.setItem(LS,JSON.stringify(days))}catch(e){}
+  if(db&&uid)db.doc("data/users/"+uid+"/"+TODAY).set(days[TODAY]).catch(()=>{$("saved").textContent="Online bewaren lukte niet; hij staat wel in deze browser."});
+}
+
+function streak(){
+  let n=0,d=new Date(now);
+  if(!isDone(days[TODAY]))d.setDate(d.getDate()-1);
+  while(isDone(days[keyOf(d)])){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+
+function drawSun(){
+  const R=14,cx=200,cy=200,lit=[];
+  for(let i=R-1;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);lit.push({on:isDone(days[keyOf(d)]),today:i===0,lbl:d.toLocaleDateString("nl-NL",{weekday:"short",day:"numeric"})})}
+  const rays=lit.map((r,i)=>{
+    const a=((i-R+1)/R)*Math.PI*2-Math.PI/2,w=0.11;
+    const p=(ang,rad)=>(cx+Math.cos(ang)*rad).toFixed(1)+","+(cy+Math.sin(ang)*rad).toFixed(1);
+    const fill=r.on?"var(--acc)":"var(--line)";
+    return `<polygon class="ray" points="${p(a-w,112)} ${p(a,r.today?192:178)} ${p(a+w,112)}" fill="${fill}"${r.today&&!r.on?' stroke="var(--acc)" stroke-width="2" stroke-dasharray="5 4"':''}><title>${esc(r.lbl)}${r.on?": gedaan":""}</title></polygon>`;
+  }).join("");
+  const done=isDone(days[TODAY]);
+  $("sun").innerHTML=`<defs><radialGradient id="g" cx=".38" cy=".35"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#ffb21f"/></radialGradient></defs>
+  ${rays}
+  <ellipse cx="206" cy="214" rx="96" ry="96" fill="#00000018"/>
+  <circle cx="${cx}" cy="${cy}" r="96" fill="url(#g)" stroke="#17140c" stroke-width="3"/>
+  <circle cx="168" cy="190" r="7" fill="#17140c"/><circle cx="232" cy="190" r="7" fill="#17140c"/>
+  <path d="${done?"M160 222 Q200 262 240 222":"M168 228 Q200 246 232 228"}" fill="none" stroke="#17140c" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="150" cy="218" r="11" fill="#ff7a59" opacity=".45"/><circle cx="250" cy="218" r="11" fill="#ff7a59" opacity=".45"/>`;
+  const s=streak();
+  $("streak").innerHTML=esc(s===1?"1 dag op rij":s+" dagen op rij")+"<small>"+(done?"Vandaag is binnen. Tot morgen.":"Beantwoord de vraag en bewaar één goed ding om de straal van vandaag aan te zetten.")+"</small>";
+}
+
+function drawQuiz(){
+  const t=days[TODAY],ans=t?t.ans:null;
+  $("opts").innerHTML=card.o.map((o,i)=>{
+    let cls="";if(ans!=null){if(i===card.a)cls="right";else if(i===ans)cls="wrong"}
+    return `<button type="button" data-i="${i}" class="${cls}"${ans!=null?" disabled":""}>${esc(o)}</button>`;
+  }).join("");
+  $("why").textContent=ans==null?"":(ans===card.a?"Goed! ":"Net niet. ")+card.w;
+}
+
+function drawGoods(){
+  const g=(days[TODAY]&&days[TODAY].good)||[];
+  ["g1","g2","g3"].forEach((id,i)=>{if(document.activeElement!==$(id)&&g[i]!=null&&!$(id).dataset.edited)$(id).value=g[i]});
+}
+
+function drawLog(){
+  const keys=Object.keys(days).filter(k=>isDone(days[k])).sort().reverse();
+  if(!keys.length){$("log").innerHTML='<p class="empty">Nog leeg. Je eerste dag verschijnt hier zodra je hem bewaart.</p>';return}
+  $("log").innerHTML=keys.slice(0,60).map(k=>{const d=days[k];return `<article><div class="d">${esc(fromKey(k).toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</div><h4>${esc(d.t||"")}</h4><ul>${(d.good||[]).filter(Boolean).map(x=>"<li>"+esc(x)+"</li>").join("")}</ul></article>`}).join("");
+}
+
+function all(){drawSun();drawQuiz();drawGoods();drawLog()}
+
+$("opts").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.disabled)return;
+  const t=today();t.ans=+b.dataset.i;t.ok=t.ans===card.a;t.at=new Date().toISOString();
+  persist();all();
+});
+["g1","g2","g3"].forEach(id=>$(id).addEventListener("input",()=>{$(id).dataset.edited="1";$("saved").textContent=""}));
+$("gform").addEventListener("submit",e=>{
+  e.preventDefault();
+  const g=["g1","g2","g3"].map(id=>$(id).value.trim());
+  if(!g.some(Boolean)){$("saved").textContent="Schrijf er minstens één op.";return}
+  const t=today();t.good=g;t.at=new Date().toISOString();
+  ["g1","g2","g3"].forEach(id=>delete $(id).dataset.edited);
+  persist();all();
+  $("saved").textContent=t.ans==null?"Bewaard. Beantwoord nog de vraag van de dag voor je straal.":"Bewaard. Mooie dag.";
+});
+
+addEventListener("claude:export",e=>e.detail.setRows("#log",Object.keys(days).filter(k=>isDone(days[k])).sort().reverse().map(k=>({Datum:k,Inzicht:days[k].t||"","Vraag goed":days[k].ok?"ja":"nee","Goede dingen":(days[k].good||[]).filter(Boolean).join(" · ")}))));
+
+const hot=window.claude&&window.claude.hot;
+if(hot){hot.snapshot&&hot.snapshot(()=>({g:["g1","g2","g3"].map(id=>$(id).dataset.edited?$(id).value:null)}));}
+function start(d){
+  all();
+  ((d&&d.g)||[]).forEach((v,i)=>{if(v!=null){const el=$("g"+(i+1));el.value=v;el.dataset.edited="1"}});
+}
+hot&&hot.ready?hot.ready(start):start(hot&&hot.data);
+
+(async()=>{
+  if(!window.claude||!window.claude.use)return;
+  try{
+    const [d,u]=await Promise.all([claude.use("db"),claude.use("user")]);
+    if(d&&u){
+      uid=await u.id();
+      if(uid){
+        db=d;
+        const timer=setTimeout(()=>{$("where").textContent="Je online logboek laadt traag; je dagen staan in elk geval in deze browser."},10000);
+        const snap=await db.collection("data/users/"+uid).get();
+        clearTimeout(timer);
+        const remote={};
+        snap.docs.forEach(s=>{const v=s.data();if(v&&v.k)remote[v.k]=Object.assign({},v)});
+        const push=[];
+        for(const k in days)if(!remote[k]&&isDone(days[k]))push.push(k);
+        Object.assign(days,remote);
+        try{localStorage.setItem(LS,JSON.stringify(days))}catch(e){}
+        if(!snap.metadata||snap.metadata.fromCache===false)for(const k of push)db.doc("data/users/"+uid+"/"+k).set(days[k]).catch(()=>{});
+        $("where").textContent="Je dagen worden privé bij je account bewaard, op elk apparaat.";
+        all();
+      }
+    }
+  }catch(e){$("where").textContent="Je dagen worden in deze browser bewaard."}
+  try{
+    const sample=await claude.use("sample");
+    if(!sample)return;
+    const btn=$("more");btn.hidden=false;
+    btn.addEventListener("click",async()=>{
+      btn.disabled=true;$("moreText").textContent="Even nadenken…";
+      try{
+        await sample(`Je bent een warme, nauwkeurige uitlegger. Schrijf in het Nederlands, in maximaal 140 woorden en zonder opmaak of opsommingstekens, een verdieping op dit onderwerp: "${card.t}" (${card.c}). Wat de lezer al weet: ${card.b} Geef één verrassend extra feit dat klopt, één verband met het dagelijks leven, en eindig met één open vraag om over na te denken. Verzin niets; zeg het als iets onzeker is.`,{onText:({text})=>{$("moreText").textContent=text}});
+      }catch(err){
+        if(err&&err.code==="not_granted"){btn.hidden=true;$("moreText").textContent=""}
+        else $("moreText").textContent="Dat lukte nu niet. Probeer het later nog eens.";
+      }
+      btn.disabled=false;btn.textContent="Nog een verdieping";
+    });
+  }catch(e){}
+})();
+}
+</script>
+</body>
+</html>
